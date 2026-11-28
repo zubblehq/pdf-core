@@ -32,7 +32,7 @@ which behaviour moved and why.
 ## Commands
 
 ```bash
-npm test            # 270 tests
+npm test            # 312 tests
 npm run test:watch
 npm run typecheck
 npm run fonts:embed # regenerate src/fonts/embedded.ts after changing a .ttf
@@ -50,7 +50,10 @@ src/
   layout/          wrapping, text metrics, font measurement
   geometry/        PDF ↔ screen coordinates, the Y-flip
   document/        pages, tables, normalising an uploaded PDF
-  render/          writing the PDF with pdf-lib
+  render/          writing the PDF with pdf-lib; inline.ts writes values into
+                   the page's own text at their blanks, so copying a filled
+                   form reads in order (anything it cannot do exactly stays
+                   on the separate layer)
   fonts/           the twenty-two faces, their registry, and their embedded base64
   contracts/       zod schemas for the wire + the version guard
 test/
